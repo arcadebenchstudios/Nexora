@@ -154,3 +154,13 @@ pytest -v tests/test_nexora.py
 - Flash/NAND/SysExt/System partitions are write-protected by default.
 - Original source archives and staging files are preserved until transfer & size verification succeed.
 - Hardware-verified read/write flows on a real Trinity RGH Xbox 360 (`2.0.17559.0`, Aurora `0.7b.2`, DashLaunch `3.21`) cover FTPDLL, Aurora FTP, NOVA API, `content.db`/`settings.db`, DXT4/5 `.asset` covers/backgrounds, `.xzp` skins, Quickinstall (including 2–4 GiB files), and FATX sanitization.
+
+---
+
+## Like my work? Support me!
+
+If this project saved you time, helped you out, or just made your day a little better, consider tossing something into my donate box. Every bit helps keep these projects alive and free!
+
+[![Support Me](https://img.shields.io/badge/Support%20Me-Donate%20Box-00b894?style=for-the-badge&logo=heart&logoColor=white)](https://vaquinha.arcadebench.workers.dev/)
+
+> Directly: [Donate here](https://vaquinha.arcadebench.workers.dev/)

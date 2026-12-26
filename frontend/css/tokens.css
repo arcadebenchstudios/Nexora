@@ -1,0 +1,73 @@
+/* Material You / Material 3 design tokens — dynamically overridden at runtime */
+:root {
+  color-scheme: dark;
+  --md-primary: #d0bcff;
+  --md-on-primary: #381e72;
+  --md-primary-container: #4f378b;
+  --md-on-primary-container: #eaddff;
+  --md-secondary: #ccc2dc;
+  --md-on-secondary: #332d41;
+  --md-secondary-container: #4a4458;
+  --md-on-secondary-container: #e8def8;
+  --md-tertiary: #efb8c8;
+  --md-on-tertiary: #492532;
+  --md-tertiary-container: #633b48;
+  --md-on-tertiary-container: #ffd8e4;
+
+  --md-surface: #141218;
+  --md-surface-dim: #100e14;
+  --md-surface-container-lowest: #0d0b11;
+  --md-surface-container-low: #1d1b20;
+  --md-surface-container: #211f26;
+  --md-surface-container-high: #2b2930;
+  --md-surface-container-highest: #36343b;
+
+  --md-on-surface: #e6e0e9;
+  --md-on-surface-variant: #cac4d0;
+  --md-outline: #938f99;
+  --md-outline-variant: #49454f;
+
+  --md-success: #86efac;
+  --md-success-container: #143a24;
+  --md-warning: #fde047;
+  --md-warning-container: #3f310d;
+  --md-error: #f2b8b5;
+  --md-error-container: #8c1d18;
+  --md-info: #93c5fd;
+  --md-info-container: #173054;
+
+  --nx-radius: 18px;
+  --nx-radius-sm: 12px;
+  --nx-radius-pill: 999px;
+  --nx-gap: 16px;
+  --nx-pad: 18px;
+  --nx-font: "Inter", "Cantarell", "Roboto", "Noto Sans", system-ui, -apple-system, sans-serif;
+  --nx-mono: "JetBrains Mono", "Ubuntu Mono", "Fira Code", ui-monospace, monospace;
+  --nx-sidebar-w: 248px;
+  --nx-topbar-h: 64px;
+  --nx-anim: 180ms cubic-bezier(0.2, 0, 0, 1);
+  --nx-shadow: 0 2px 12px rgba(0, 0, 0, 0.24);
+}
+
+[data-density="compact"] {
+  --nx-gap: 10px;
+  --nx-pad: 12px;
+  --nx-topbar-h: 54px;
+  font-size: 13px;
+}
+[data-density="spacious"] {
+  --nx-gap: 22px;
+  --nx-pad: 24px;
+  --nx-topbar-h: 70px;
+  font-size: 15px;
+}
+[data-surface="outlined"] {
+  --nx-shadow: none;
+}
+[data-surface="tonal"] {
+  --nx-shadow: 0 1px 4px rgba(0, 0, 0, 0.14);
+}
+[data-motion="reduced"] * {
+  transition-duration: 0.01ms !important;
+  animation-duration: 0.01ms !important;
+}

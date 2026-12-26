@@ -1,0 +1,82 @@
+name: Build & Release Nexora
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  test:
+    name: Run Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install system archive extractors (for .7z/.rar tests)
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends p7zip-full
+      - name: Install Python dependencies
+        run: pip install -r requirements.txt
+      - name: Run pytest suite
+        run: pytest -v tests/test_nexora.py
+
+  build:
+    name: Build Standalone (${{ matrix.label }})
+    needs: test
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            label: Windows-x64
+            src_bin: dist/Nexora.exe
+            out_bin: dist/Nexora-Windows-x64.exe
+          - os: ubuntu-latest
+            label: Linux-x64
+            src_bin: dist/Nexora
+            out_bin: dist/Nexora-Linux-x64
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies + PyInstaller
+        run: pip install -r requirements.txt -r requirements-build.txt
+      - name: Build single-file executable
+        run: pyinstaller --clean --noconfirm nexora.spec
+      - name: Rename artifact
+        shell: bash
+        run: mv "${{ matrix.src_bin }}" "${{ matrix.out_bin }}"
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Nexora-${{ matrix.label }}
+          path: ${{ matrix.out_bin }}
+          if-no-files-found: error
+
+  release:
+    name: Publish GitHub Release
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download built executables
+        uses: actions/download-artifact@v4
+        with:
+          path: release-assets
+          merge-multiple: true
+      - name: Create Release
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: |
+            release-assets/Nexora-Windows-x64.exe
+            release-assets/Nexora-Linux-x64

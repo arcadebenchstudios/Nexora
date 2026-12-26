@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Nexora
+GenericName=Xbox 360 Management Suite
+Comment=Local-first Xbox 360 game, FTP, storage, Aurora, and DashLaunch manager
+Exec=/home/miguel/Projects/Nexora/scripts/run-desktop.sh
+Icon=/home/miguel/Projects/Nexora/frontend/assets/nexora-icon.svg
+Terminal=false
+Categories=Utility;Game;Network;
+StartupNotify=true

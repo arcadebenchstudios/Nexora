@@ -1,0 +1,32 @@
+# Python / venv
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# PyInstaller build outputs
+build/
+dist/
+*.manifest
+
+# Local runtime / user data & secrets
+data/
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+*.log
+.env
+.env.*
+backups/
+quickinstall_inbox/
+quickinstall_staging/
+
+# Raw audit captures (curated shots live in docs/screenshots/)
+audit_shots/
+
+# OS files
+.DS_Store
+Thumbs.db
